@@ -1,0 +1,4 @@
+import { Button, Card, Nav } from "../../components/ui";
+export default function SuccessPage() {
+  return <main className="min-h-screen bg-[#05060a] text-white"><div className="fixed inset-0 seeker-noise" /><div className="relative z-10"><Nav /><section className="mx-auto flex min-h-[80vh] max-w-2xl items-center px-5 py-20 text-center"><Card className="w-full p-10"><div className="text-xs tracking-[0.35em] text-zinc-500">YOU ARE IN</div><h1 className="mt-4 text-5xl font-black">Welcome to SEEKER.</h1><p className="mt-5 text-lg text-zinc-300">You joined early access. Next step: enter the room and feel the experience.</p><div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row"><Button href="/home">Enter Room</Button><Button href="/minds" variant="secondary">Meet Minds</Button></div></Card></section></div></main>
+}

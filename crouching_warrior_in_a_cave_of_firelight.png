@@ -1,0 +1,18 @@
+"use client";
+import { useEffect, useState } from "react";
+import { minds, getMind } from "../../lib/minds";
+import { Button, Card, Nav } from "../../components/ui";
+export default function HomeRoomPage() {
+  const [selected, setSelected] = useState("strategist");
+  const mind = getMind(selected);
+  useEffect(()=>{ setSelected(localStorage.getItem("seeker_mind") || "strategist"); }, []);
+  function chooseMind(id){ setSelected(id); localStorage.setItem("seeker_mind", id); }
+  return <main className="min-h-screen bg-[#05060a] text-white"><div className="fixed inset-0 seeker-noise" /><div className="relative z-10"><Nav />
+    <section className="mx-auto max-w-7xl px-5 py-10"><div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+      <div className="overflow-hidden rounded-[2rem] border border-white/10 bg-white/5"><div className="relative min-h-[700px]"><img src="/gothic_study_by_firelight_and_moonlight.png" alt="Room" className="absolute inset-0 h-full w-full object-cover" /><div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-black/10" /><div className="absolute bottom-0 left-0 right-0 p-6 sm:p-10"><div className="text-xs tracking-[0.35em] text-zinc-400">WELCOME BACK</div><h1 className="mt-3 text-5xl font-black">Sit. We plan.</h1><p className="mt-4 max-w-xl text-lg text-zinc-300">{mind.roomCompanion !== "None" ? `${mind.roomCompanion} waits at your side. ` : ""}{mind.name} is active. What do you need tonight?</p></div></div></div>
+      <div className="space-y-6"><Card className="overflow-hidden"><div className="relative h-96"><img src={mind.image} alt={mind.name} className="absolute inset-0 h-full w-full object-cover breathe" /><div className="absolute inset-0 bg-gradient-to-t from-black via-black/25 to-transparent" /><div className="absolute bottom-0 left-0 right-0 p-6"><div className="text-xs tracking-[0.3em] text-zinc-400">YOUR MIND</div><div className="mt-2 text-4xl font-black">{mind.name}</div><div className="mt-2 italic text-zinc-200">“{mind.quote}”</div></div></div></Card>
+      <div className="grid grid-cols-2 gap-3"><Button href="/chat" className="py-4">Talk Now</Button><Button href="/chat?mode=plan" variant="secondary" className="py-4">Plan Today</Button><Button href="/chat?mode=calm" variant="secondary" className="py-4">Calm Me Down</Button><Button href="/chat?mode=silent" variant="secondary" className="py-4">Silent Company</Button></div>
+      <Card className="p-5"><div className="text-xs tracking-[0.3em] text-zinc-500">CHOOSE MIND</div><div className="mt-4 grid grid-cols-2 gap-3">{minds.map((m)=><button key={m.id} onClick={()=>chooseMind(m.id)} className={`rounded-2xl border p-3 text-left ${selected===m.id ? "border-white bg-white text-black" : "border-white/10 bg-white/5"}`}><div className="font-black">{m.name}</div><div className={selected===m.id ? "text-xs text-zinc-700" : "text-xs text-zinc-400"}>{m.tone}</div></button>)}</div></Card></div>
+    </div></section>
+  </div></main>
+}

@@ -1,0 +1,44 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { getMind } from "../../lib/minds";
+import { Button, Card, Nav } from "../../components/ui";
+
+export default function ChatPage() {
+  const [mindId, setMindId] = useState("strategist");
+  const [messages, setMessages] = useState([{ role: "ai", text: "You are here. Good. Sit. We plan." }]);
+  const [input, setInput] = useState("");
+  const [loading, setLoading] = useState(false);
+  const bottomRef = useRef(null);
+  const mind = getMind(mindId);
+
+  useEffect(() => { setMindId(localStorage.getItem("seeker_mind") || "strategist"); }, []);
+  useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: "smooth" }); }, [messages, loading]);
+
+  async function send() {
+    if (!input.trim() || loading) return;
+    const message = input;
+    setInput("");
+    setMessages((prev) => [...prev, { role: "user", text: message }]);
+    setLoading(true);
+    try {
+      const memory = localStorage.getItem("seeker_memory") || "";
+      const res = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message, mindId, memory }) });
+      const data = await res.json();
+      setMessages((prev) => [...prev, { role: "ai", text: data.reply }]);
+      const newMemory = `${memory}\nUser: ${message}\n${mind.name}: ${data.reply}`;
+      localStorage.setItem("seeker_memory", newMemory.slice(-6000));
+    } catch (e) {
+      setMessages((prev) => [...prev, { role: "ai", text: "Connection unstable. Try again." }]);
+    }
+    setLoading(false);
+  }
+
+  return <main className="min-h-screen bg-[#05060a] text-white"><div className="fixed inset-0 seeker-noise" /><div className="relative z-10"><Nav />
+    <section className="mx-auto grid max-w-7xl gap-6 px-5 py-8 lg:grid-cols-[0.8fr_1.2fr]">
+      <Card className="overflow-hidden"><div className="relative h-[620px]"><img src={mind.image} alt={mind.name} className="absolute inset-0 h-full w-full object-cover breathe" /><div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent" /><div className="absolute bottom-0 left-0 right-0 p-6"><div className="text-xs tracking-[0.35em] text-zinc-400">{mind.roomCompanion} PRESENCE</div><div className="mt-2 text-5xl font-black">{mind.name}</div><div className="mt-3 italic text-zinc-200">“{mind.quote}”</div></div></div></Card>
+      <Card className="flex h-[760px] flex-col p-4 sm:p-6"><div className="border-b border-white/10 pb-4"><div className="text-xs tracking-[0.35em] text-zinc-500">LIVE SESSION</div><div className="mt-1 text-2xl font-black">{mind.name}</div></div>
+      <div className="flex-1 space-y-3 overflow-y-auto py-5">{messages.map((m,i)=><div key={i} className={`max-w-[84%] rounded-2xl p-4 text-sm leading-relaxed ${m.role==="user" ? "ml-auto bg-white text-black" : "bg-black/40 border border-white/10 text-zinc-100"}`}>{m.text}</div>)}{loading && <div className="text-sm text-zinc-400 animate-pulse">SEEKER is thinking...</div>}<div ref={bottomRef} /></div>
+      <div className="flex gap-3 border-t border-white/10 pt-4"><input value={input} onChange={(e)=>setInput(e.target.value)} onKeyDown={(e)=>{ if(e.key==="Enter") send(); }} placeholder="Type anything..." className="min-w-0 flex-1 rounded-2xl border border-white/10 bg-white/5 px-4 py-4 outline-none placeholder:text-zinc-500" /><Button onClick={send} className="px-6">Send</Button></div></Card>
+    </section>
+  </div></main>
+}

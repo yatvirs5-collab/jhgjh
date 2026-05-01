@@ -1,0 +1,11 @@
+import { Button, Card, Nav, Footer } from "../../components/ui";
+export default function PricingPage() {
+  return <main className="min-h-screen bg-[#05060a] text-white"><div className="fixed inset-0 seeker-noise" /><div className="relative z-10"><Nav />
+    <section className="mx-auto max-w-6xl px-5 py-20 text-center"><div className="text-xs tracking-[0.35em] text-zinc-500">PRICING</div><h1 className="mt-4 text-5xl font-black sm:text-7xl">Start free. Unlock the Pantheon.</h1><p className="mx-auto mt-5 max-w-2xl text-xl text-zinc-300">The free version proves the reset. Pro unlocks memory, mythic minds, and deeper rooms.</p>
+      <div className="mt-14 grid gap-6 md:grid-cols-3">
+        <Card className="p-8 text-left"><div className="text-3xl font-black">Free</div><div className="mt-2 text-zinc-400">$0</div><ul className="mt-6 space-y-3 text-zinc-300"><li>Strategist</li><li>Caveman</li><li>Limited daily chats</li><li>One room</li></ul><Button href="/login" className="mt-8 w-full">Start Free</Button></Card>
+        <div className="rounded-3xl border border-white bg-white p-8 text-left text-black shadow-2xl"><div className="text-xs font-black tracking-[0.3em] text-zinc-500">BEST FIRST OFFER</div><div className="mt-3 text-3xl font-black">Pro</div><div className="mt-2 text-zinc-600">$9 / month</div><ul className="mt-6 space-y-3 text-zinc-700"><li>All current minds</li><li>Memory</li><li>Daily rituals</li><li>Room upgrades</li><li>Hydra access</li></ul><Button href="/login" className="mt-8 w-full bg-black text-white hover:bg-zinc-900">Start Pro</Button></div>
+        <Card className="p-8 text-left"><div className="text-3xl font-black">Mythic</div><div className="mt-2 text-zinc-400">$19 / month later</div><ul className="mt-6 space-y-3 text-zinc-300"><li>Advanced rooms</li><li>Future Cerberus / Minotaur</li><li>Deep memory</li><li>Exclusive rituals</li></ul><Button href="/login" variant="secondary" className="mt-8 w-full">Join Waitlist</Button></Card>
+      </div>
+    </section><Footer /></div></main>
+}
